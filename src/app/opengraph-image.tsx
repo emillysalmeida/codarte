@@ -1,6 +1,8 @@
 import { ImageResponse } from 'next/og';
 import { SITE_CONFIG } from '@/config/site';
 
+export const dynamic = 'force-static';
+
 export const alt = `${SITE_CONFIG.name} — ${SITE_CONFIG.signature} | ${SITE_CONFIG.slogan}`;
 export const size = {
   width: 1200,
