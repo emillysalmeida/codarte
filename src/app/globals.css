@@ -1,0 +1,390 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   CODARTE — DESIGN & DIGITAL (V2)
+   Design System Tokens · Paleta Oficial Blue Spectrum (Brandbook V1.1)
+   ========================================================================== */
+
+:root {
+  /* Paleta oficial Blue Spectrum */
+  --color-deep-blue: #09152d;
+  --color-electric-blue: #397bff;
+  --color-digital-violet: #9c7cff;
+  --color-aqua-light: #55d9e8;
+  --color-cloud-white: #f8faff;
+
+  /* Superfícies contínuas derivadas de Deep Blue (sem alternância rígida) */
+  --bg-abyss: #060e20;
+  --bg-canvas: #09152d;
+  --bg-surface-1: #0d1e3d;
+  --bg-surface-2: #12274e;
+  --bg-surface-3: #173160;
+  --bg-paper: #f8faff;
+  --bg-paper-subtle: #eef3fc;
+
+  /* Tipografia e contraste verificado WCAG AA (>= 4.5:1) */
+  --ink-primary: #f8faff;
+  --ink-secondary: #c5d3ec;
+  --ink-muted: #98add4;
+  --ink-on-light: #09152d;
+  --ink-on-light-muted: #293c63;
+
+  /* Acentos cromáticos acessíveis sobre fundo escuro */
+  --accent-web: #397bff;
+  --accent-web-text: #85b5ff;
+  --accent-web-soft: rgba(57, 123, 255, 0.14);
+
+  --accent-social: #9c7cff;
+  --accent-social-text: #cab8ff;
+  --accent-social-soft: rgba(156, 124, 255, 0.15);
+
+  --accent-aqua: #55d9e8;
+  --accent-aqua-text: #6de3f0;
+  --accent-aqua-soft: rgba(85, 217, 232, 0.14);
+
+  /* Estados semânticos acessíveis */
+  --status-error: #ff8f8f;
+  --status-error-bg: rgba(255, 112, 112, 0.12);
+  --status-success: #6de3f0;
+
+  /* Linhas editoriais finas */
+  --hairline: rgba(248, 250, 255, 0.11);
+  --hairline-strong: rgba(248, 250, 255, 0.22);
+  --hairline-on-light: rgba(9, 21, 45, 0.14);
+
+  /* Degradê institucional oficial (Brandbook p. 03: azul 0% / violeta 55% / aqua 100%) */
+  --gradient-spectrum: linear-gradient(100deg, #397bff 0%, #9c7cff 55%, #55d9e8 100%);
+  --gradient-spectrum-subtle: linear-gradient(
+    120deg,
+    rgba(57, 123, 255, 0.16) 0%,
+    rgba(156, 124, 255, 0.12) 55%,
+    rgba(85, 217, 232, 0.12) 100%
+  );
+  --gradient-web-cta: linear-gradient(100deg, #5c96ff 0%, #55d9e8 100%);
+  --gradient-social-cta: linear-gradient(100deg, #a78bff 0%, #55d9e8 100%);
+
+  /* Layout, espaçamento, bordas e movimento */
+  --header-height: 5rem;
+  --container-max: 77.5rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-deep-blue: var(--color-deep-blue);
+  --color-electric-blue: var(--color-electric-blue);
+  --color-digital-violet: var(--color-digital-violet);
+  --color-aqua-light: var(--color-aqua-light);
+  --color-cloud-white: var(--color-cloud-white);
+  --font-display: var(--font-syne), Georgia, serif;
+  --font-sans: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+}
+
+/* Base & Reset Semântico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1.5rem);
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* Tipografia Editorial — Syne Regular (400) sem caixa alta mecânica */
+.font-display {
+  font-family: var(--font-syne), sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.028em;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-syne), sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.028em;
+  color: var(--ink-primary);
+  overflow-wrap: break-word;
+}
+
+/* Foco visível acessível (WCAG 2.4.7) */
+:focus-visible {
+  outline: 2px solid var(--color-aqua-light);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Skip link para navegação por teclado (invisível em qualquer posição de scroll até receber foco) */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 999;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-aqua-light);
+  color: var(--color-deep-blue);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  opacity: 0;
+  pointer-events: none;
+  clip-path: inset(50%);
+  transform: translateY(-0.5rem);
+  transition: opacity 0.18s ease, transform 0.18s var(--ease-editorial);
+}
+
+.skip-link:focus {
+  opacity: 1;
+  pointer-events: auto;
+  clip-path: none;
+  transform: translateY(0);
+}
+
+/* Container editorial responsivo */
+.studio-container {
+  width: min(100% - 2rem, var(--container-max));
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .studio-container {
+    width: min(100% - 3rem, var(--container-max));
+  }
+}
+
+@media (min-width: 1024px) {
+  .studio-container {
+    width: min(100% - 4rem, var(--container-max));
+  }
+}
+
+/* Assinatura geométrica sutil de estúdio ("Código + Arte") */
+.studio-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(248, 250, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(248, 250, 255, 0.035) 1px, transparent 1px);
+  background-size: 4.5rem 4.5rem;
+}
+
+.spectrum-line {
+  height: 1px;
+  background: var(--gradient-spectrum);
+}
+
+.spectrum-bar {
+  height: 2px;
+  background: var(--gradient-spectrum);
+}
+
+/* Kicker / Eyebrow editorial */
+.editorial-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-aqua-text);
+}
+
+.editorial-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 1.5rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.editorial-kicker--web {
+  color: var(--accent-web-text);
+}
+
+.editorial-kicker--social {
+  color: var(--accent-social-text);
+}
+
+.editorial-kicker--on-light {
+  color: #183fa5;
+}
+
+/* Botões com alvos de toque confortáveis (>= 46px) e contraste WCAG AA */
+.btn-studio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 2.875rem; /* 46px >= 44px touch target */
+  max-width: 100%;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    transform 0.22s var(--ease-editorial),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s var(--ease-editorial),
+    color 0.22s ease;
+}
+
+@media (min-width: 640px) {
+  .btn-studio {
+    padding: 0.75rem 1.5rem;
+  }
+}
+
+.btn-studio:hover {
+  transform: translateY(-2px);
+}
+
+.btn-studio:active {
+  transform: translateY(0);
+}
+
+/* Texto Deep Blue (#09152D) sobre o degradê oficial Blue Spectrum garante >= 4.70:1 em 100% da faixa */
+.btn-studio--primary {
+  background: var(--gradient-spectrum);
+  color: var(--color-deep-blue);
+  box-shadow: 0 10px 28px rgba(9, 21, 45, 0.45);
+}
+
+.btn-studio--primary:hover {
+  box-shadow: 0 14px 34px rgba(57, 123, 255, 0.28);
+}
+
+.btn-studio--web {
+  background: var(--gradient-web-cta);
+  color: var(--color-deep-blue);
+}
+
+.btn-studio--social {
+  background: var(--gradient-social-cta);
+  color: var(--color-deep-blue);
+}
+
+.btn-studio--outline {
+  background-color: rgba(248, 250, 255, 0.03);
+  border-color: var(--hairline-strong);
+  color: var(--ink-primary);
+}
+
+.btn-studio--outline:hover {
+  border-color: var(--color-aqua-light);
+  color: var(--color-aqua-light);
+  background-color: rgba(85, 217, 232, 0.06);
+}
+
+.btn-studio--dark-on-light {
+  background-color: var(--color-deep-blue);
+  color: var(--color-cloud-white);
+}
+
+.btn-studio--dark-on-light:hover {
+  background-color: #10244d;
+}
+
+/* Superfície clara pontual (Folha Editorial Cloud White) */
+.editorial-paper {
+  background-color: var(--bg-paper);
+  color: var(--ink-on-light);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(9, 21, 45, 0.08);
+}
+
+.editorial-paper h2,
+.editorial-paper h3 {
+  color: var(--ink-on-light);
+}
+
+.editorial-paper :focus-visible {
+  outline-color: #183fa5;
+}
+
+/* Campos de formulário acessíveis */
+.studio-input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 0.95rem;
+  background-color: var(--bg-abyss);
+  color: var(--ink-primary);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 0.95rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.studio-input::placeholder {
+  color: #7e95bf;
+}
+
+.studio-input:hover {
+  border-color: rgba(248, 250, 255, 0.36);
+}
+
+.studio-input:focus {
+  outline: none;
+  border-color: var(--color-aqua-light);
+  box-shadow: 0 0 0 3px rgba(85, 217, 232, 0.18);
+}
+
+.studio-input[aria-invalid="true"] {
+  border-color: var(--status-error);
+}
+
+/* Accordion FAQ sem JS pesado e com transição suave */
+.studio-faq summary {
+  list-style: none;
+}
+
+.studio-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Respeito estrito a prefers-reduced-motion (spec.md Seção 4 e 13) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .btn-studio:hover {
+    transform: none;
+  }
+}
